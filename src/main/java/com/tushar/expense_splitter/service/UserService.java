@@ -1,6 +1,7 @@
 package com.tushar.expense_splitter.service;
 
 import com.tushar.expense_splitter.dto.UserPatchRequest;
+import com.tushar.expense_splitter.dto.UserRequest;
 import com.tushar.expense_splitter.exception.UserNotFoundException;
 import com.tushar.expense_splitter.model.User;
 import com.tushar.expense_splitter.repository.UserRepository;
@@ -25,7 +26,8 @@ public class UserService {
         return userRepository.count();
     }
 
-    public User saveUser(User user) {
+    public User saveUser(UserRequest request) {
+        User user = new User(null, request.name(), request.email());
         return userRepository.save(user);
     }
 
@@ -39,10 +41,10 @@ public class UserService {
         userRepository.deleteById(id);
     }
 
-    public User updateUser(Long id, User newData) {
+    public User updateUser(Long id, UserRequest request) {
         User existing = findUserById(id);
-        existing.setName(newData.getName());
-        existing.setEmail(newData.getEmail());
+        existing.setName(request.name());
+        existing.setEmail(request.email());
         return userRepository.save(existing);
     }
 

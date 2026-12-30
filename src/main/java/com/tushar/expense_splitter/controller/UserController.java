@@ -1,6 +1,7 @@
 package com.tushar.expense_splitter.controller;
 
 import com.tushar.expense_splitter.dto.UserPatchRequest;
+import com.tushar.expense_splitter.dto.UserRequest;
 import com.tushar.expense_splitter.model.User;
 import com.tushar.expense_splitter.service.UserService;
 import jakarta.validation.Valid;
@@ -28,8 +29,8 @@ public class UserController {
     }
 
     @PostMapping("/users")
-    public User addUser(@Valid @RequestBody User user) {
-        return userService.saveUser(user);
+    public User addUser(@Valid @RequestBody UserRequest request) {
+        return userService.saveUser(request);
     }
 
     @GetMapping("/users/{id}")
@@ -43,8 +44,8 @@ public class UserController {
     }
 
     @PutMapping("/users/{id}")
-    public User updateUser(@PathVariable Long id, @Valid @RequestBody User user) {
-        return userService.updateUser(id, user);
+    public User updateUser(@PathVariable Long id, @Valid @RequestBody UserRequest request) {
+        return userService.updateUser(id, request);
     }
 
     @PatchMapping("/users/{id}")
