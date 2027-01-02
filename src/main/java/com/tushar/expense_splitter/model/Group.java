@@ -3,6 +3,9 @@ package com.tushar.expense_splitter.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table (name = "groups")
 public class Group {
@@ -26,5 +29,18 @@ public class Group {
 
     public String getName() {
         return name;
+    }
+
+    @ManyToMany
+    @JoinTable(
+            name = "group_members",
+            joinColumns = @JoinColumn(name = "group_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
+
+    private Set<User> members = new HashSet<>();
+
+    public Set<User> getMembers() {
+        return members;
     }
 }

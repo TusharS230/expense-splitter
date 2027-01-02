@@ -31,4 +31,14 @@ public class GroupController {
     public Group getGroupById(@PathVariable Long id) {
         return groupService.getGroupById(id);
     }
+
+    @PostMapping("/groups/{groupId}/members/{userId}")
+    public Group addMember(@PathVariable Long groupId, @PathVariable Long userId) {
+        return groupService.addMember(groupId, userId);
+    }
+
+    @DeleteMapping("/groups/{groupId}/members/{userId}")
+    public Group removeMember(@PathVariable Long groupId, @PathVariable Long userId) {
+        return groupService.removeMember(groupId, userId);
+    }
 }
